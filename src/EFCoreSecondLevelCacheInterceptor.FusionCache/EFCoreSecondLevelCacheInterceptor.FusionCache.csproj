@@ -2,7 +2,7 @@
     <PropertyGroup>
         <Description>Entity Framework Core Second Level Caching Library.</Description>
         <Authors>Vahid Nasiri</Authors>
-        <TargetFrameworks>net10.0;net9.0;net8.0;</TargetFrameworks>
+        <TargetFrameworks>net11.0;net10.0;</TargetFrameworks>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <AssemblyName>EFCoreSecondLevelCacheInterceptor.FusionCache</AssemblyName>
         <PackageId>EFCoreSecondLevelCacheInterceptor.FusionCache</PackageId>
@@ -26,8 +26,7 @@
     <ItemGroup>
         <ProjectReference Include="..\EFCoreSecondLevelCacheInterceptor\EFCoreSecondLevelCacheInterceptor.csproj" />
     </ItemGroup>
-    <ItemGroup>
-        <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All"/>
+    <ItemGroup>        
         <PackageReference Include="ZiggyCreatures.FusionCache" />
         <None Include="../../README.md" Link="README.md" Pack="true" PackagePath="/" Visible="false"/>
     </ItemGroup>

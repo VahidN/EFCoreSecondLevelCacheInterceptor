@@ -14,20 +14,18 @@
     <Project Path="src/EFCoreSecondLevelCacheInterceptor/EFCoreSecondLevelCacheInterceptor.csproj" />
   </Folder>
   <Folder Name="/src/Tests/">
-    <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.AspNetCoreSample/EFCoreSecondLevelCacheInterceptor.AspNetCoreSample.csproj" />
-    <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.AspNetCoreSampleWithLamar/EFCoreSecondLevelCacheInterceptor.AspNetCoreSampleWithLamar.csproj" />
+    <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.AspNetCoreSample/EFCoreSecondLevelCacheInterceptor.AspNetCoreSample.csproj" />    
     <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.ConsoleSample/EFCoreSecondLevelCacheInterceptor.ConsoleSample.csproj" />
     <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.PerformanceTests/EFCoreSecondLevelCacheInterceptor.PerformanceTests.csproj" />
     <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.Tests.DataLayer/EFCoreSecondLevelCacheInterceptor.Tests.DataLayer.csproj" />
     <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.Tests/EFCoreSecondLevelCacheInterceptor.Tests.csproj" />
-    <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.UnitTests/EFCoreSecondLevelCacheInterceptor.UnitTests.csproj" />
-    <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.WorkerServiceWithLamar/EFCoreSecondLevelCacheInterceptor.WorkerServiceWithLamar.csproj" />
+    <Project Path="src/Tests/EFCoreSecondLevelCacheInterceptor.UnitTests/EFCoreSecondLevelCacheInterceptor.UnitTests.csproj" />    
   </Folder>
   <Folder Name="/src/Tests/Issues/">
     <Project Path="src/Tests/Issues/Issue123WithMessagePack/Issue123WithMessagePack.csproj" />
     <Project Path="src/Tests/Issues/Issue125EF5x/Issue125EF5x.csproj" />
     <Project Path="src/Tests/Issues/Issue12MySQL/Issue12MySQL.csproj" />
-    <Project Path="src/Tests/Issues/Issue12PostgreSql/Issue12PostgreSql.csproj" />
+    <!--<Project Path="src/Tests/Issues/Issue12PostgreSql/Issue12PostgreSql.csproj" />-->
     <Project Path="src/Tests/Issues/Issue154/Issue154.csproj" />
     <!--<Project Path="src/Tests/Issues/Issue192/Issue192.csproj" />-->
     <Project Path="src/Tests/Issues/Issue4SpatialType/Issue4SpatialType.csproj" />

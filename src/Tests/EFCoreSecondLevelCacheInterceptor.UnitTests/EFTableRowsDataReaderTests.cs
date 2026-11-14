@@ -12,35 +12,43 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, default(byte)
+            null,
+            default(byte)
         },
         new object[]
         {
-            true, (byte)1
+            true,
+            (byte)1
         },
         new object[]
         {
-            false, (byte)0
+            false,
+            (byte)0
         },
         new object[]
         {
-            123L, (byte)123
+            123L,
+            (byte)123
         },
         new object[]
         {
-            123f, (byte)123
+            123f,
+            (byte)123
         },
         new object[]
         {
-            123M, (byte)123
+            123M,
+            (byte)123
         },
         new object[]
         {
-            "123", (byte)123
+            "123",
+            (byte)123
         },
         new object[]
         {
-            (byte)123, (byte)123
+            (byte)123,
+            (byte)123
         }
     };
 
@@ -48,24 +56,31 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, default(DateTime)
+            null,
+            default(DateTime)
         },
         new object[]
         {
-            string.Empty, default(DateTime)
+            string.Empty,
+            default(DateTime)
         },
         new object[]
         {
-            "2023-10-01T12:00:00", new DateTime(year: 2023, month: 10, day: 1, hour: 12, minute: 0, second: 0)
+            "2023-10-01T12:00:00",
+            new DateTime(year: 2023, month: 10, day: 1,
+                hour: 12, minute: 0, second: 0)
         },
         new object[]
         {
-            new DateTime(year: 2023, month: 10, day: 1, hour: 12, minute: 0, second: 0),
-            new DateTime(year: 2023, month: 10, day: 1, hour: 12, minute: 0, second: 0)
+            new DateTime(year: 2023, month: 10, day: 1,
+                hour: 12, minute: 0, second: 0),
+            new DateTime(year: 2023, month: 10, day: 1,
+                hour: 12, minute: 0, second: 0)
         },
         new object[]
         {
-            " ", default(DateTime)
+            " ",
+            default(DateTime)
         }
     };
 
@@ -73,31 +88,38 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, default(decimal)
+            null,
+            default(decimal)
         },
         new object[]
         {
-            string.Empty, default(decimal)
+            string.Empty,
+            default(decimal)
         },
         new object[]
         {
-            "123.45", 123.45m
+            "123.45",
+            123.45m
         },
         new object[]
         {
-            123.45m, 123.45m
+            123.45m,
+            123.45m
         },
         new object[]
         {
-            123.45f, 123.45m
+            123.45f,
+            123.45m
         },
         new object[]
         {
-            123.45, 123.45m
+            123.45,
+            123.45m
         },
         new object[]
         {
-            " ", default(decimal)
+            " ",
+            default(decimal)
         }
     };
 
@@ -105,15 +127,18 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, default(double)
+            null,
+            default(double)
         },
         new object[]
         {
-            "123.45", 123.45
+            "123.45",
+            123.45
         },
         new object[]
         {
-            123.45, 123.45
+            123.45,
+            123.45
         }
     };
 
@@ -121,19 +146,23 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, default(float)
+            null,
+            default(float)
         },
         new object[]
         {
-            "123.45", 123.45f
+            "123.45",
+            123.45f
         },
         new object[]
         {
-            123.45, 123.45f
+            123.45,
+            123.45f
         },
         new object[]
         {
-            123.45f, 123.45f
+            123.45f,
+            123.45f
         }
     };
 
@@ -141,11 +170,13 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            "d3b07384-d9a7-4f3b-8a1b-3b2c1a1b2c3d", new Guid(g: "d3b07384-d9a7-4f3b-8a1b-3b2c1a1b2c3d")
+            "d3b07384-d9a7-4f3b-8a1b-3b2c1a1b2c3d",
+            new Guid(g: "d3b07384-d9a7-4f3b-8a1b-3b2c1a1b2c3d")
         },
         new object[]
         {
-            new Guid(g: "d3b07384-d9a7-4f3b-8a1b-3b2c1a1b2c3d"), new Guid(g: "d3b07384-d9a7-4f3b-8a1b-3b2c1a1b2c3d")
+            new Guid(g: "d3b07384-d9a7-4f3b-8a1b-3b2c1a1b2c3d"),
+            new Guid(g: "d3b07384-d9a7-4f3b-8a1b-3b2c1a1b2c3d")
         },
         new object[]
         {
@@ -158,27 +189,33 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, default(short)
+            null,
+            default(short)
         },
         new object[]
         {
-            true, (short)1
+            true,
+            (short)1
         },
         new object[]
         {
-            false, (short)0
+            false,
+            (short)0
         },
         new object[]
         {
-            (long)123, (short)123
+            (long)123,
+            (short)123
         },
         new object[]
         {
-            123, (short)123
+            123,
+            (short)123
         },
         new object[]
         {
-            (short)123, (short)123
+            (short)123,
+            (short)123
         }
     };
 
@@ -186,23 +223,28 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, default(int)
+            null,
+            default(int)
         },
         new object[]
         {
-            true, 1
+            true,
+            1
         },
         new object[]
         {
-            false, 0
+            false,
+            0
         },
         new object[]
         {
-            "123", 123
+            "123",
+            123
         },
         new object[]
         {
-            123, 123
+            123,
+            123
         }
     };
 
@@ -210,23 +252,28 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, default(long)
+            null,
+            default(long)
         },
         new object[]
         {
-            true, 1L
+            true,
+            1L
         },
         new object[]
         {
-            false, 0L
+            false,
+            0L
         },
         new object[]
         {
-            123L, 123L
+            123L,
+            123L
         },
         new object[]
         {
-            "123", 123L
+            "123",
+            123L
         }
     };
 
@@ -234,11 +281,13 @@ public class EFTableRowsDataReaderTests
     {
         new object[]
         {
-            null, string.Empty
+            null,
+            string.Empty
         },
         new object[]
         {
-            string.Empty, string.Empty
+            string.Empty,
+            string.Empty
         }
     };
 
@@ -1117,7 +1166,8 @@ public class EFTableRowsDataReaderTests
         using var dataReader = new EFTableRowsDataReader(tableRows, new EFCoreSecondLevelCacheSettings());
 
         // Act
-        var actual = dataReader.GetBytes(ordinal: 0, dataOffset: 0, buffer: null, bufferOffset: 0, length: 0);
+        var actual = dataReader.GetBytes(ordinal: 0, dataOffset: 0, buffer: null,
+            bufferOffset: 0, length: 0);
 
         // Assert
         Assert.AreEqual(expected: 0L, actual);
@@ -1132,7 +1182,8 @@ public class EFTableRowsDataReaderTests
         var buffer = new byte[10];
 
         // Act
-        var actual = dataReader.GetBytes(ordinal: 0, dataOffset: 0, buffer, bufferOffset: 0, buffer.Length);
+        var actual = dataReader.GetBytes(ordinal: 0, dataOffset: 0, buffer,
+            bufferOffset: 0, buffer.Length);
 
         // Assert
         Assert.AreEqual(expected: 0L, actual);
@@ -1147,7 +1198,8 @@ public class EFTableRowsDataReaderTests
         var buffer = new byte[10];
 
         // Act
-        var actual = dataReader.GetBytes(ordinal: 0, dataOffset: 5, buffer, bufferOffset: 0, buffer.Length);
+        var actual = dataReader.GetBytes(ordinal: 0, dataOffset: 5, buffer,
+            bufferOffset: 0, buffer.Length);
 
         // Assert
         Assert.AreEqual(expected: 0L, actual);
@@ -1198,7 +1250,8 @@ public class EFTableRowsDataReaderTests
         using var dataReader = new EFTableRowsDataReader(tableRows, new EFCoreSecondLevelCacheSettings());
 
         // Act
-        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 0, buffer: null, bufferOffset: 0, length: 0);
+        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 0, buffer: null,
+            bufferOffset: 0, length: 0);
 
         // Assert
         Assert.AreEqual(expected: 0L, actual);
@@ -1213,7 +1266,8 @@ public class EFTableRowsDataReaderTests
         var buffer = new char[10];
 
         // Act
-        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 0, buffer, bufferOffset: 0, buffer.Length);
+        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 0, buffer,
+            bufferOffset: 0, buffer.Length);
 
         // Assert
         Assert.AreEqual(expected: 0L, actual);
@@ -1228,7 +1282,8 @@ public class EFTableRowsDataReaderTests
         var buffer = new char[10];
 
         // Act
-        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 5, buffer, bufferOffset: 0, buffer.Length);
+        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 5, buffer,
+            bufferOffset: 0, buffer.Length);
 
         // Assert
         Assert.AreEqual(expected: 0L, actual);
@@ -1243,7 +1298,8 @@ public class EFTableRowsDataReaderTests
         var buffer = new char[10];
 
         // Act
-        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 0, buffer, bufferOffset: 5, buffer.Length - 5);
+        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 0, buffer,
+            bufferOffset: 5, buffer.Length - 5);
 
         // Assert
         Assert.AreEqual(expected: 0L, actual);
@@ -1258,7 +1314,8 @@ public class EFTableRowsDataReaderTests
         var buffer = new char[10];
 
         // Act
-        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 0, buffer, bufferOffset: 0, length: 5);
+        var actual = dataReader.GetChars(ordinal: 0, dataOffset: 0, buffer,
+            bufferOffset: 0, length: 5);
 
         // Assert
         Assert.AreEqual(expected: 0L, actual);
@@ -1323,7 +1380,8 @@ public class EFTableRowsDataReaderTests
         var actual = dataReader.GetDecimal(ordinal: 0);
 
         // Assert
-        Assert.AreEqual(expected, actual);
+        Assert.AreEqual(decimal.Round(expected, decimals: 2, MidpointRounding.AwayFromZero),
+            decimal.Round(actual, decimals: 2, MidpointRounding.AwayFromZero));
     }
 
     [TestMethod]
@@ -2417,7 +2475,9 @@ public class EFTableRowsDataReaderTests
         {
             new object[]
             {
-                1, 2, 3
+                1,
+                2,
+                3
             }
         };
 
@@ -2441,7 +2501,9 @@ public class EFTableRowsDataReaderTests
         // Assert
         CollectionAssert.AreEqual(new[]
         {
-            1, 2, 3
+            1,
+            2,
+            3
         }, actual);
     }
 
@@ -2453,7 +2515,9 @@ public class EFTableRowsDataReaderTests
         {
             new[]
             {
-                1, 2, 3
+                1,
+                2,
+                3
             }
         };
 

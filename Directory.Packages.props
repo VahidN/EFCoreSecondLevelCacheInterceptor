@@ -4,109 +4,103 @@
     <PackageVersion Include="CacheManager.StackExchange.Redis" Version="3.0.0" />
     <PackageVersion Include="CacheManager.Microsoft.Extensions.Caching.Memory" Version="3.0.0" />
     <PackageVersion Include="CacheManager.Serialization.Json" Version="3.0.0" />
-    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
-    <PackageVersion Include="EasyCaching.Core" Version="[1.9.2,)" />
+	
+    <PackageVersion Include="EasyCaching.Core" Version="1.9.2" />
     <PackageVersion Include="EasyCaching.InMemory" Version="1.9.2" />
     <PackageVersion Include="EasyCaching.Redis" Version="1.9.2" />
     <PackageVersion Include="EasyCaching.HybridCache" Version="1.9.2" />
     <PackageVersion Include="EasyCaching.Bus.Redis" Version="1.9.2" />
     <PackageVersion Include="EasyCaching.Serialization.MessagePack" Version="1.9.2" />
     <PackageVersion Include="EasyCaching.Serialization.SystemTextJson" Version="1.9.2" />
-    <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.12" />
+
     <PackageVersion Include="ZiggyCreatures.FusionCache" Version="2.9.0" />
-	<PackageVersion Include="ZiggyCreatures.FusionCache.Serialization.NewtonsoftJson" Version="2.9.0" />
-	<PackageVersion Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson" Version="2.9.0" />
-	<PackageVersion Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis" Version="2.9.0" />
-    <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="10.11.0" />
+    <PackageVersion Include="ZiggyCreatures.FusionCache.Serialization.NewtonsoftJson" Version="2.9.0" />
+    <PackageVersion Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson" Version="2.9.0" />
+    <PackageVersion Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis" Version="2.9.0" />
+
     <PackageVersion Include="MessagePack" Version="3.1.12" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageVersion Include="StackExchange.Redis" Version="3.4.31" />
-    <PackageVersion Include="coverlet.collector" Version="10.1.0" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
-    <PackageVersion Include="MSTest.TestFramework" Version="4.5.2" />
-    <PackageVersion Include="MSTest.TestAdapter" Version="4.5.2" />
-    <PackageVersion Include="Moq" Version="4.21.0" />    
-    <PackageVersion Include="IDisposableAnalyzers" Version="4.0.8" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.322" />
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Analyzers" Version="10.0.14" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.403" />
-    <PackageVersion Include="AsyncKeyedLock" Version="8.1.2" />
-  </ItemGroup>
-  <ItemGroup Condition=" '$(TargetFramework)' == 'net462' ">
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[3.1,4)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[3.1,4)" />
-  </ItemGroup>
-  <ItemGroup Condition=" ('$(TargetFramework)' == 'netstandard2.0')">
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[3.1,4)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[3.1,4)" />
-  </ItemGroup>
-  <ItemGroup Condition="('$(TargetFramework)' == 'netcoreapp3.1')">
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[3.1,6)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[3.1,6)" />
-  </ItemGroup>
-  <ItemGroup Condition="('$(TargetFramework)' == 'netstandard2.1')">
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[5,)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[5,)" />
-  </ItemGroup>
-  <ItemGroup Condition="('$(TargetFramework)' == 'net5.0')">
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[5,)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[5,)" />
-  </ItemGroup>
-  <ItemGroup Condition="('$(TargetFramework)' == 'net6.0')">
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[6,)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[6,)" />
-    <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="[6.0.2,)" />
-  </ItemGroup>
-  <ItemGroup Condition="('$(TargetFramework)' == 'net7.0')">
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[7,)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[7,)" />
-  </ItemGroup>
-  <ItemGroup Condition="('$(TargetFramework)' == 'net8.0')">
-    <PackageVersion Include="System.IO.Hashing" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[8.0.0,)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[8.0.0,)" />
-    <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="[8.0.1,)" />
-  </ItemGroup>
-  <ItemGroup Condition="('$(TargetFramework)' == 'net9.0')">
-    <PackageVersion Include="System.IO.Hashing" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[9.0.0,)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[9.0.0,)" />
-  </ItemGroup>
+    <PackageVersion Include="StackExchange.Redis" Version="3.4.35" />	
 
-  <ItemGroup Condition="('$(TargetFramework)' == 'net10.0')">
-    <PackageVersion Include="System.IO.Hashing" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[10.0.0,)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[10.0.0,)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
-    <PackageVersion Include="Lamar.Microsoft.DependencyInjection" Version="15.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.0" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageVersion Include="Moq" Version="4.21.0" />
+
+    <PackageVersion Include="IDisposableAnalyzers" Version="4.0.8" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.340" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.36.0.15337" />    
+    <PackageVersion Include="AsyncKeyedLock" Version="8.1.3" />
+	
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />  	
+    <PackageVersion Include="System.IO.Hashing" Version="11.0.0" />	
+	
     <PackageVersion Include="Microsoft.SqlServer.Types" Version="170.1000.7" />
     <PackageVersion Include="System.Data.SqlClient" Version="4.9.1" />
-    <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.0-rc" />
-    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
-    <PackageVersion Include="EFCore.BulkExtensions" Version="9.0.2" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="10.0.0" />
+    <PackageVersion Include="EFCore.BulkExtensions" Version="9.0.2" />	
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">   
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Analyzers" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="[10.0.0,)" />    	
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="[10.0.0,)" /> 
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="[10.0.0,)" />
+    <PackageVersion Include="MySql.EntityFrameworkCore" Version="[10.0.0,)" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="[10.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="[10.0.0,)" />	
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">	
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Analyzers" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="[11.0.0,)" />    	
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="[11.0.0,)" /> 
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="[11.0.0,)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="[11.0.0,)" />
+    <PackageVersion Include="MySql.EntityFrameworkCore" Version="[11.0.0-preview,)" />
+    <!--<PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="[11.0.0-rc.3,)" />-->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="[11.0.0,)" />	
   </ItemGroup>
 </Project>

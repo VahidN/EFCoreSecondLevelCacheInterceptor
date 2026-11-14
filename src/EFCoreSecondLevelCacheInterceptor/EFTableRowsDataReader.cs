@@ -2,9 +2,7 @@
 using System.Data;
 using System.Data.Common;
 using System.Globalization;
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
 using System.Text.Json;
-#endif
 
 namespace EFCoreSecondLevelCacheInterceptor;
 
@@ -15,9 +13,7 @@ public class EFTableRowsDataReader : DbDataReader
 {
     private readonly int _rowsCount;
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
     private readonly EFCoreSecondLevelCacheSettings _settings;
-#endif
 
     private readonly EFTableRows _tableRows;
     private readonly Dictionary<int, Type> _valueTypes;
@@ -28,19 +24,13 @@ public class EFTableRowsDataReader : DbDataReader
     /// <summary>
     ///     Converts an EFTableRows to a DbDataReader.
     /// </summary>
-    public EFTableRowsDataReader(EFTableRows tableRows
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
-        ,
-        EFCoreSecondLevelCacheSettings settings
-#endif
-    )
+    public EFTableRowsDataReader(EFTableRows tableRows, EFCoreSecondLevelCacheSettings settings)
     {
         _tableRows = tableRows;
         _rowsCount = _tableRows.RowsCount;
         _valueTypes = new Dictionary<int, Type>(_tableRows.FieldCount);
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
+
         _settings = settings;
-#endif
     }
 
     /// <summary>
@@ -147,12 +137,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<bool>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType == TypeExtensions.LongType)
         {
@@ -199,12 +187,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<byte>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType == TypeExtensions.BoolType)
         {
@@ -228,7 +214,9 @@ public class EFTableRowsDataReader : DbDataReader
     ///     Reads a stream of bytes from the specified column offset into the buffer an array starting at the given buffer
     ///     offset.
     /// </summary>
-    public override long GetBytes(int ordinal, long dataOffset, byte[]? buffer, int bufferOffset, int length) => 0L;
+    public override long GetBytes(int ordinal, long dataOffset, byte[]? buffer,
+        int bufferOffset, int length)
+        => 0L;
 
     /// <summary>
     ///     Gets the value of the specified column as a single character.
@@ -244,14 +232,12 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             var c = ((JsonElement)value).GetJsonElementValue<string>(_settings.JsonSerializerOptions);
 
             return GetChar(ordinal, c);
         }
-#endif
 
         if (valueType == TypeExtensions.StringType)
         {
@@ -282,7 +268,9 @@ public class EFTableRowsDataReader : DbDataReader
     ///     Reads a stream of characters from the specified column offset into the buffer as an array starting at the given
     ///     buffer offset.
     /// </summary>
-    public override long GetChars(int ordinal, long dataOffset, char[]? buffer, int bufferOffset, int length) => 0L;
+    public override long GetChars(int ordinal, long dataOffset, char[]? buffer,
+        int bufferOffset, int length)
+        => 0L;
 
     /// <summary>
     ///     Gets the value of the specified column as a DateTime object.
@@ -298,12 +286,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<DateTime>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType != TypeExtensions.DateTimeType)
         {
@@ -329,12 +315,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<decimal>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType == TypeExtensions.StringType)
         {
@@ -367,12 +351,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<double>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType != TypeExtensions.DoubleType)
         {
@@ -401,12 +383,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<float>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType == TypeExtensions.DoubleType)
         {
@@ -435,12 +415,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<Guid>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType == TypeExtensions.StringType)
         {
@@ -471,12 +449,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<short>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType == TypeExtensions.BoolType)
         {
@@ -510,12 +486,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<int>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType == TypeExtensions.BoolType)
         {
@@ -549,12 +523,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<long>(_settings.JsonSerializerOptions);
         }
-#endif
 
         if (valueType == TypeExtensions.BoolType)
         {
@@ -583,12 +555,10 @@ public class EFTableRowsDataReader : DbDataReader
 
         var valueType = GetOrdinalValueType(ordinal, value);
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (valueType == TypeExtensions.JsonElement)
         {
             return ((JsonElement)value).GetJsonElementValue<string>(_settings.JsonSerializerOptions);
         }
-#endif
 
         return value.ToString() ?? string.Empty;
     }
@@ -677,14 +647,11 @@ public class EFTableRowsDataReader : DbDataReader
             return enumerableItems.ConvertEnumerable<T>();
         }
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (actualValueType == TypeExtensions.JsonElement)
         {
             return value.GetJsonElementValue<T>(_settings.JsonSerializerOptions);
         }
-#endif
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
         var dbTypeName = GetDataTypeName(ordinal);
 
         if (actualValueType == TypeExtensions.StringType &&
@@ -694,9 +661,7 @@ public class EFTableRowsDataReader : DbDataReader
                 ? JsonSerializer.Deserialize<T>((string)value)!
                 : JsonSerializer.Deserialize<T>((string)value, _settings.JsonSerializerOptions)!;
         }
-#endif
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
         if (expectedValueType == TypeExtensions.DateOnlyType && actualValueType == TypeExtensions.DateTimeType)
         {
             return (T)(object)DateOnly.FromDateTime((DateTime)value);
@@ -726,7 +691,6 @@ public class EFTableRowsDataReader : DbDataReader
         {
             return (T)(object)TimeOnly.FromTimeSpan(new TimeSpan(Convert.ToInt64(value, CultureInfo.InvariantCulture)));
         }
-#endif
 
         return value is T result
             ? result

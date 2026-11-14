@@ -43,8 +43,7 @@ public class EFCachePolicyParser : IEFCachePolicyParser
     ///     EFCachePolicy Parser Utils
     /// </summary>
     public EFCachePolicyParser(IOptions<EFCoreSecondLevelCacheSettings> cacheSettings,
-        IEFSqlCommandsProcessor sqlCommandsProcessor,
-        IEFDebugLogger logger,
+        IEFSqlCommandsProcessor sqlCommandsProcessor, IEFDebugLogger logger,
         ILogger<EFCachePolicyParser> policyParserLogger)
     {
         if (cacheSettings == null)
@@ -82,14 +81,22 @@ public class EFCachePolicyParser : IEFCachePolicyParser
             return commandText;
         }
 
-        var endIndex = commandText.IndexOf(value: '\n', startIndex);
+        var endIndex = commandText.IndexOf(value: '\n', startIndex
+#if NET11_0
+            , StringComparison.Ordinal
+#endif
+        );
 
         if (endIndex == -1)
         {
             return commandText;
         }
 
-        var additionalNewlineIndex = commandText.IndexOf(value: '\n', endIndex + 1) - endIndex;
+        var additionalNewlineIndex = commandText.IndexOf(value: '\n', endIndex + 1
+#if NET11_0
+            , StringComparison.Ordinal
+#endif
+        ) - endIndex;
 
         if (additionalNewlineIndex is 1 or 2)
         {
@@ -138,8 +145,7 @@ public class EFCachePolicyParser : IEFCachePolicyParser
         return (efCachePolicy, false);
     }
 
-    private EFCachePolicy? TryOverrideCachePolicy(EFCachePolicy? efCachePolicy,
-        string commandText,
+    private EFCachePolicy? TryOverrideCachePolicy(EFCachePolicy? efCachePolicy, string commandText,
         IList<TableEntityInfo> allEntityTypes)
     {
         if (_cacheSettings.OverrideCachePolicy is null)
@@ -177,7 +183,8 @@ public class EFCachePolicyParser : IEFCachePolicyParser
                 _policyParserLogger.LogDebug(message);
             }
 
-            _logger.NotifyCacheableEvent(CacheableLogEventId.CachingSkipped, message, commandText, efCacheKey: null);
+            _logger.NotifyCacheableEvent(CacheableLogEventId.CachingSkipped, message, commandText,
+                efCacheKey: null);
         }
 
         return result;
@@ -210,8 +217,7 @@ public class EFCachePolicyParser : IEFCachePolicyParser
             : null;
     }
 
-    private bool ShouldCacheQueriesContainingTableTypes(string commandText,
-        CacheSpecificQueriesOptions options,
+    private bool ShouldCacheQueriesContainingTableTypes(string commandText, CacheSpecificQueriesOptions options,
         IList<TableEntityInfo> allEntityTypes)
     {
         if (options.EntityTypes is null || options.EntityTypes.Count == 0)

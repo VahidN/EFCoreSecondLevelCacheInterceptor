@@ -1,9 +1,7 @@
 using System.Collections;
-using System.Globalization;
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0 || NETCORE3_1
-using System.Text.Json;
 using System.Diagnostics.CodeAnalysis;
-#endif
+using System.Globalization;
+using System.Text.Json;
 
 namespace EFCoreSecondLevelCacheInterceptor;
 
@@ -12,12 +10,10 @@ namespace EFCoreSecondLevelCacheInterceptor;
 /// </summary>
 public static class TypeExtensions
 {
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
     /// <summary>
     ///     Cached version of typeof(JsonElement)
     /// </summary>
     public static readonly Type JsonElement = typeof(JsonElement);
-#endif
 
     /// <summary>
     ///     Cached version of typeof(long)
@@ -115,6 +111,16 @@ public static class TypeExtensions
     public static readonly Type CharType = typeof(char);
 
     /// <summary>
+    ///     Cached version of typeof(DateOnly)
+    /// </summary>
+    public static readonly Type DateOnlyType = typeof(DateOnly);
+
+    /// <summary>
+    ///     Cached version of typeof(TimeOnly)
+    /// </summary>
+    public static readonly Type TimeOnlyType = typeof(TimeOnly);
+
+    /// <summary>
     ///     Check value is DBNull
     /// </summary>
     /// <param name="value"></param>
@@ -126,11 +132,7 @@ public static class TypeExtensions
     /// </summary>
     /// <param name="value"></param>
     /// <returns></returns>
-    public static bool IsDbNullOrEmpty(
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0 || NETCORE3_1
-        [NotNullWhen(returnValue: false)]
-#endif
-        this string? value)
+    public static bool IsDbNullOrEmpty([NotNullWhen(returnValue: false)] this string? value)
         => string.IsNullOrWhiteSpace(value) || value is "{}" or "[]" or "null";
 
     /// <summary>
@@ -226,7 +228,6 @@ public static class TypeExtensions
         return value.ToString() ?? value.GetType().Name;
     }
 
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0
     /// <summary>
     ///     Returns the given JsonElement value
     /// </summary>
@@ -244,8 +245,15 @@ public static class TypeExtensions
             case JsonValueKind.String when expectedType != StringType:
                 var jsonString = element.GetString();
 
-                if (!string.IsNullOrEmpty(jsonString) &&
-                    (jsonString.StartsWith(value: '{') || jsonString.StartsWith(value: '[')))
+                if (!string.IsNullOrEmpty(jsonString) && (jsonString.StartsWith(value: '{'
+#if NET11_0
+                        , StringComparison.Ordinal
+#endif
+                    ) || jsonString.StartsWith(value: '['
+#if NET11_0
+                        , StringComparison.Ordinal
+#endif
+                    )))
                 {
                     return options is null
                         ? JsonSerializer.Deserialize<T>(jsonString)!
@@ -313,15 +321,4 @@ public static class TypeExtensions
     /// </summary>
     public static bool IsJsonValueNullOrEmpty(this JsonElement element)
         => element.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined;
-
-    /// <summary>
-    ///     Cached version of typeof(DateOnly)
-    /// </summary>
-    public static readonly Type DateOnlyType = typeof(DateOnly);
-
-    /// <summary>
-    ///     Cached version of typeof(TimeOnly)
-    /// </summary>
-    public static readonly Type TimeOnlyType = typeof(TimeOnly);
-#endif
 }

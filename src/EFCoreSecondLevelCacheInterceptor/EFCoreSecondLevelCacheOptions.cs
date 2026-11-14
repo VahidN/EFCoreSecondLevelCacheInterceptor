@@ -1,6 +1,4 @@
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
 using System.Text.Json;
-#endif
 
 namespace EFCoreSecondLevelCacheInterceptor;
 
@@ -14,7 +12,6 @@ public class EFCoreSecondLevelCacheOptions
     /// </summary>
     public EFCoreSecondLevelCacheSettings Settings { get; } = new();
 
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
     /// <summary>
     ///     Provides options to control the serialization behavior.
     ///     EFCacheKeyProvider uses these options to serialize the parameter values.
@@ -26,7 +23,6 @@ public class EFCoreSecondLevelCacheOptions
 
         return this;
     }
-#endif
 
     /// <summary>
     ///     Puts the whole system in cache. In this case calling the `Cacheable()` methods won't be necessary.
@@ -79,8 +75,7 @@ public class EFCoreSecondLevelCacheOptions
     ///     Table names are not case-sensitive.
     /// </param>
     public EFCoreSecondLevelCacheOptions CacheQueriesContainingTableNames(CacheExpirationMode expirationMode,
-        TimeSpan? timeout = null,
-        TableNameComparison tableNameComparison = TableNameComparison.Contains,
+        TimeSpan? timeout = null, TableNameComparison tableNameComparison = TableNameComparison.Contains,
         params string[] realTableNames)
     {
         Settings.CacheSpecificQueriesOptions = new CacheSpecificQueriesOptions(entityTypes: null)
@@ -106,8 +101,7 @@ public class EFCoreSecondLevelCacheOptions
     /// <param name="tableTypeComparison">How should we determine which tables should be cached?</param>
     /// <param name="entityTypes">The real entity types. Queries containing these types will be cached.</param>
     public EFCoreSecondLevelCacheOptions CacheQueriesContainingTypes(CacheExpirationMode expirationMode,
-        TimeSpan? timeout = null,
-        TableTypeComparison tableTypeComparison = TableTypeComparison.Contains,
+        TimeSpan? timeout = null, TableTypeComparison tableTypeComparison = TableTypeComparison.Contains,
         params Type[] entityTypes)
     {
         Settings.CacheSpecificQueriesOptions = new CacheSpecificQueriesOptions(entityTypes)
@@ -319,8 +313,7 @@ public class EFCoreSecondLevelCacheOptions
     ///     Table names are not case-sensitive.
     /// </param>
     public EFCoreSecondLevelCacheOptions CacheAllQueriesExceptContainingTableNames(CacheExpirationMode expirationMode,
-        TimeSpan? timeout = null,
-        params string[] realTableNames)
+        TimeSpan? timeout = null, params string[] realTableNames)
     {
         Settings.SkipCacheSpecificQueriesOptions = new SkipCacheSpecificQueriesOptions(entityTypes: null)
         {
@@ -342,8 +335,7 @@ public class EFCoreSecondLevelCacheOptions
     /// <param name="timeout">The expiration timeout.</param>
     /// <param name="entityTypes">The real entity types. Queries containing these types will not be cached.</param>
     public EFCoreSecondLevelCacheOptions CacheAllQueriesExceptContainingTypes(CacheExpirationMode expirationMode,
-        TimeSpan? timeout = null,
-        params Type[] entityTypes)
+        TimeSpan? timeout = null, params Type[] entityTypes)
     {
         Settings.SkipCacheSpecificQueriesOptions = new SkipCacheSpecificQueriesOptions(entityTypes)
         {

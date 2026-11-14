@@ -26,14 +26,10 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
     ///     Helps process SecondLevelCacheInterceptor
     /// </summary>
     public DbCommandInterceptorProcessor(IEFDebugLogger logger,
-        ILogger<DbCommandInterceptorProcessor> interceptorProcessorLogger,
-        IEFCacheServiceProvider cacheService,
-        IEFCacheDependenciesProcessor cacheDependenciesProcessor,
-        IEFCacheKeyProvider cacheKeyProvider,
-        IOptions<EFCoreSecondLevelCacheSettings> cacheSettings,
-        IEFCacheServiceCheck cacheServiceCheck,
-        IDbCommandIgnoreCachingProcessor ignoreCachingProcessor,
-        ILockProvider lockProvider)
+        ILogger<DbCommandInterceptorProcessor> interceptorProcessorLogger, IEFCacheServiceProvider cacheService,
+        IEFCacheDependenciesProcessor cacheDependenciesProcessor, IEFCacheKeyProvider cacheKeyProvider,
+        IOptions<EFCoreSecondLevelCacheSettings> cacheSettings, IEFCacheServiceCheck cacheServiceCheck,
+        IDbCommandIgnoreCachingProcessor ignoreCachingProcessor, ILockProvider lockProvider)
     {
         _cacheService = cacheService;
         _cacheDependenciesProcessor = cacheDependenciesProcessor;
@@ -53,9 +49,7 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
     }
 
     /// <inheritdoc />
-    public async Task<T> ProcessExecutedCommandsAsync<T>(DbCommand command,
-        DbContext? context,
-        T result,
+    public async Task<T> ProcessExecutedCommandsAsync<T>(DbCommand command, DbContext? context, T result,
         CancellationToken cancellationToken)
     {
         if (context is null || command is null)
@@ -86,7 +80,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             efCacheKey = cacheKey;
 
             return await _lockProvider.ExecuteWithLockAsync(efCacheKey!.KeyHash,
-                _ => Task.FromResult(InsertDataToCache(command, result, efCacheKey, cachePolicy)), cancellationToken);
+                _ => Task.FromResult(InsertDataToCache(command, result, efCacheKey,
+                    cachePolicy)), cancellationToken);
         }
         catch (Exception ex)
         {
@@ -133,7 +128,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             efCacheKey = cacheKey;
 
             return _lockProvider.ExecuteWithLock(efCacheKey!.KeyHash,
-                () => InsertDataToCache(command, result, efCacheKey, cachePolicy));
+                () => InsertDataToCache(command, result, efCacheKey,
+                    cachePolicy));
         }
         catch (Exception ex)
         {
@@ -149,9 +145,7 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
     }
 
     /// <inheritdoc />
-    public async Task<T> ProcessExecutingCommandsAsync<T>(DbCommand command,
-        DbContext? context,
-        T result,
+    public async Task<T> ProcessExecutingCommandsAsync<T>(DbCommand command, DbContext? context, T result,
         CancellationToken cancellationToken)
     {
         if (context is null || command is null)
@@ -175,8 +169,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             efCacheKey = cacheKey;
 
             return await _lockProvider.ExecuteWithLockAsync(efCacheKey!.KeyHash,
-                _ => Task.FromResult(TryLoadResultsFromCache(command, result, cacheResult, efCacheKey)),
-                cancellationToken);
+                _ => Task.FromResult(TryLoadResultsFromCache(command, result, cacheResult,
+                    efCacheKey)), cancellationToken);
         }
         catch (Exception ex)
         {
@@ -216,7 +210,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             efCacheKey = cacheKey;
 
             return _lockProvider.ExecuteWithLock(efCacheKey!.KeyHash,
-                () => TryLoadResultsFromCache(command, result, cacheResult, efCacheKey));
+                () => TryLoadResultsFromCache(command, result, cacheResult,
+                    efCacheKey));
         }
         catch (Exception ex)
         {
@@ -231,17 +226,21 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
         }
     }
 
-    private T InsertDataToCache<T>(DbCommand command, T result, EFCacheKey? efCacheKey, EFCachePolicy? cachePolicy)
+    private T InsertDataToCache<T>(DbCommand command, T result, EFCacheKey? efCacheKey,
+        EFCachePolicy? cachePolicy)
         => result switch
         {
-            int data => TryInsertIntData<T>(result, command.CommandText, data, efCacheKey!, cachePolicy!),
+            int data => TryInsertIntData<T>(result, command.CommandText, data,
+                efCacheKey!, cachePolicy!),
             DbDataReader dataReader => TryInsertTableRows<T>(dataReader, command.CommandText, efCacheKey!,
                 cachePolicy!),
-            not null => TryInsertObject(result, command.CommandText, efCacheKey!, cachePolicy!),
+            not null => TryInsertObject(result, command.CommandText, efCacheKey!,
+                cachePolicy!),
             _ => result
         };
 
-    private T TryLoadResultsFromCache<T>(DbCommand command, T result, EFCachedData? cacheResult, EFCacheKey? efCacheKey)
+    private T TryLoadResultsFromCache<T>(DbCommand command, T result, EFCachedData? cacheResult,
+        EFCacheKey? efCacheKey)
         => result switch
         {
             InterceptionResult<DbDataReader> when cacheResult!.IsNull || cacheResult.TableRows == null =>
@@ -338,11 +337,7 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
     {
         LogSuppressedWithCacheResults(cacheResult, efCacheKey, commandText);
 
-        using var dataRows = new EFTableRowsDataReader(cacheResult.TableRows!
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
-            , _cacheSettings
-#endif
-        );
+        using var dataRows = new EFTableRowsDataReader(cacheResult.TableRows!, _cacheSettings);
 
         return (T)Convert.ChangeType(InterceptionResult<DbDataReader>.SuppressWithResult(dataRows), typeof(T),
             CultureInfo.InvariantCulture);
@@ -352,17 +347,14 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
     {
         LogSuppressedWithEmptyTableRows(commandText, efCacheKey);
 
-        using var rows = new EFTableRowsDataReader(new EFTableRows()
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
-            , _cacheSettings
-#endif
-        );
+        using var rows = new EFTableRowsDataReader(new EFTableRows(), _cacheSettings);
 
         return (T)Convert.ChangeType(InterceptionResult<DbDataReader>.SuppressWithResult(rows), typeof(T),
             CultureInfo.InvariantCulture);
     }
 
-    private T TryInsertObject<T>(T result, string commandText, EFCacheKey efCacheKey, EFCachePolicy cachePolicy)
+    private T TryInsertObject<T>(T result, string commandText, EFCacheKey efCacheKey,
+        EFCachePolicy cachePolicy)
     {
         if (_ignoreCachingProcessor.ShouldSkipCachingResults(commandText, result))
         {
@@ -379,9 +371,7 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
         return result;
     }
 
-    private T TryInsertTableRows<T>(DbDataReader dataReader,
-        string commandText,
-        EFCacheKey efCacheKey,
+    private T TryInsertTableRows<T>(DbDataReader dataReader, string commandText, EFCacheKey efCacheKey,
         EFCachePolicy cachePolicy)
     {
         EFTableRows tableRows;
@@ -393,11 +383,7 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
 
         if (_ignoreCachingProcessor.ShouldSkipCachingResults(commandText, tableRows))
         {
-            return (T)(object)new EFTableRowsDataReader(tableRows
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
-                , _cacheSettings
-#endif
-            );
+            return (T)(object)new EFTableRowsDataReader(tableRows, _cacheSettings);
         }
 
         _cacheService.InsertValue(efCacheKey, new EFCachedData
@@ -407,18 +393,11 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
 
         LogTableRowsAddedToCache(tableRows, efCacheKey, commandText);
 
-        return (T)(object)new EFTableRowsDataReader(tableRows
-#if NET10_0 || NET9_0 || NET8_0 || NET7_0 || NET6_0 || NET5_0
-            , _cacheSettings
-#endif
-        );
+        return (T)(object)new EFTableRowsDataReader(tableRows, _cacheSettings);
     }
 
-    private T TryInsertIntData<T>(T result,
-        string commandText,
-        int data,
-        EFCacheKey efCacheKey,
-        EFCachePolicy cachePolicy)
+    private T TryInsertIntData<T>(T result, string commandText, int data,
+        EFCacheKey efCacheKey, EFCachePolicy cachePolicy)
     {
         if (_ignoreCachingProcessor.ShouldSkipCachingResults(commandText, data))
         {
@@ -449,7 +428,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.CachingSkipped, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.CachingSkipped, message, commandText,
+            efCacheKey);
 
         return result;
     }
@@ -468,7 +448,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultSuppressed, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultSuppressed, message, commandText,
+            efCacheKey);
     }
 
     private void LogSuppressedIntResultFromCache(int cachedResult, EFCacheKey efCacheKey, string commandText)
@@ -485,7 +466,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultSuppressed, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultSuppressed, message, commandText,
+            efCacheKey);
     }
 
     private void LogSuppressedWithCacheResults(EFCachedData cacheResult, EFCacheKey efCacheKey, string commandText)
@@ -503,7 +485,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultSuppressed, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultSuppressed, message, commandText,
+            efCacheKey);
     }
 
     private void LogSuppressedWithEmptyTableRows(string commandText, EFCacheKey efCacheKey)
@@ -520,7 +503,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultSuppressed, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultSuppressed, message, commandText,
+            efCacheKey);
     }
 
     private void LogCacheMiss(EFCacheKey efCacheKey)
@@ -540,7 +524,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
 
         _interceptorProcessorLogger.LogCritical(ex, message: "Interceptor Error");
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.CachingError, ex.ToString(), command.CommandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.CachingError, ex.ToString(), command.CommandText,
+            efCacheKey);
     }
 
     private void LogObjectAddedToCache<T>(T result, EFCacheKey efCacheKey, string commandText)
@@ -557,7 +542,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(CacheableEventId.QueryResultCached, message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultCached, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultCached, message, commandText,
+            efCacheKey);
     }
 
     private void LogTableRowsAddedToCache(EFTableRows tableRows, EFCacheKey efCacheKey, string commandText)
@@ -574,7 +560,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(CacheableEventId.QueryResultCached, message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultCached, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultCached, message, commandText,
+            efCacheKey);
     }
 
     private void LogIntAddedToCache(int data, EFCacheKey efCacheKey, string commandText)
@@ -591,7 +578,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(CacheableEventId.QueryResultCached, message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultCached, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.QueryResultCached, message, commandText,
+            efCacheKey);
     }
 
     private void LogSkippingNoneCachableCommand(string commandText, EFCacheKey? efCacheKey)
@@ -608,11 +596,11 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(message);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.CachingSkipped, message, commandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.CachingSkipped, message, commandText,
+            efCacheKey);
     }
 
-    private void LogReturningCachedTableRows(DbCommand command,
-        EFTableRowsDataReader rowsReader,
+    private void LogReturningCachedTableRows(DbCommand command, EFTableRowsDataReader rowsReader,
         EFCacheKey? efCacheKey)
     {
         if (!_logger.IsLoggerEnabled)
@@ -627,7 +615,8 @@ public class DbCommandInterceptorProcessor : IDbCommandInterceptorProcessor
             _interceptorProcessorLogger.LogDebug(CacheableEventId.CacheHit, logMessage);
         }
 
-        _logger.NotifyCacheableEvent(CacheableLogEventId.CacheHit, logMessage, command.CommandText, efCacheKey);
+        _logger.NotifyCacheableEvent(CacheableLogEventId.CacheHit, logMessage, command.CommandText,
+            efCacheKey);
     }
 
     private (bool Process, EFCachePolicy? CachePolicy) ShouldProcessExecutedCommands(DbCommand command,

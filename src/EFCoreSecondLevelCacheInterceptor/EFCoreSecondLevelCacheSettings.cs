@@ -1,7 +1,5 @@
-using Microsoft.Extensions.DependencyInjection;
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
 using System.Text.Json;
-#endif
+using Microsoft.Extensions.DependencyInjection;
 
 namespace EFCoreSecondLevelCacheInterceptor;
 
@@ -15,12 +13,10 @@ public class EFCoreSecondLevelCacheSettings
     /// </summary>
     public IServiceCollection? Services { get; set; }
 
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
     /// <summary>
     ///     Options to control the serialization behavior
     /// </summary>
     public JsonSerializerOptions? JsonSerializerOptions { get; set; }
-#endif
 
     /// <summary>
     ///     The selected cache provider

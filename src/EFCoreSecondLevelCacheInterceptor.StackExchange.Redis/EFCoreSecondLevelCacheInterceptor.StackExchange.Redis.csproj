@@ -2,7 +2,7 @@
     <PropertyGroup>
         <Description>Entity Framework Core Second Level Caching Library.</Description>
         <Authors>Vahid Nasiri</Authors>
-        <TargetFrameworks>net10.0;net9.0;net8.0;net7.0;net6.0;net5.0;netstandard2.1;netstandard2.0;net462;netcoreapp3.1;</TargetFrameworks>
+        <TargetFrameworks>net11.0;net10.0;</TargetFrameworks>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <AssemblyName>EFCoreSecondLevelCacheInterceptor.StackExchange.Redis</AssemblyName>
         <PackageId>EFCoreSecondLevelCacheInterceptor.StackExchange.Redis</PackageId>
@@ -26,8 +26,7 @@
     <ItemGroup>
         <ProjectReference Include="..\EFCoreSecondLevelCacheInterceptor\EFCoreSecondLevelCacheInterceptor.csproj" />
     </ItemGroup>
-    <ItemGroup>
-        <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All"/>
+    <ItemGroup>        
         <None Include="../../README.md" Link="README.md" Pack="true" PackagePath="/" Visible="false"/>
     </ItemGroup>
     <ItemGroup>

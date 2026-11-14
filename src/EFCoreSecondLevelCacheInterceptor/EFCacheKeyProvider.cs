@@ -1,14 +1,9 @@
-﻿#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
-using System.Text.Json;
-using Microsoft.Extensions.Options;
-#else
-using System.Collections;
-using System.Globalization;
-#endif
-using System.Data.Common;
+﻿using System.Data.Common;
 using System.Text;
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace EFCoreSecondLevelCacheInterceptor;
 
@@ -17,10 +12,6 @@ namespace EFCoreSecondLevelCacheInterceptor;
 /// </summary>
 public class EFCacheKeyProvider : IEFCacheKeyProvider
 {
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
-    private readonly EFCoreSecondLevelCacheSettings _settings;
-#endif
-
     private readonly IEFCacheDependenciesProcessor _cacheDependenciesProcessor;
     private readonly IEFCacheKeyPrefixProvider _cacheKeyPrefixProvider;
     private readonly IEFCachePolicyParser _cachePolicyParser;
@@ -29,20 +20,15 @@ public class EFCacheKeyProvider : IEFCacheKeyProvider
     private readonly ILogger<EFCacheKeyProvider> _keyProviderLogger;
     private readonly IEFDebugLogger _logger;
 
+    private readonly EFCoreSecondLevelCacheSettings _settings;
+
     /// <summary>
     ///     A custom cache key provider for EF queries.
     /// </summary>
     public EFCacheKeyProvider(IEFCacheDependenciesProcessor cacheDependenciesProcessor,
-        IEFCachePolicyParser cachePolicyParser,
-        IEFDebugLogger logger,
-        ILogger<EFCacheKeyProvider> keyProviderLogger,
-        IEFHashProvider hashProvider,
-        IEFCacheKeyPrefixProvider cacheKeyPrefixProvider
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
-        ,
-        IOptions<EFCoreSecondLevelCacheSettings> cacheSettings
-#endif
-    )
+        IEFCachePolicyParser cachePolicyParser, IEFDebugLogger logger, ILogger<EFCacheKeyProvider> keyProviderLogger,
+        IEFHashProvider hashProvider, IEFCacheKeyPrefixProvider cacheKeyPrefixProvider,
+        IOptions<EFCoreSecondLevelCacheSettings> cacheSettings)
     {
         _cacheDependenciesProcessor = cacheDependenciesProcessor;
         _logger = logger;
@@ -50,9 +36,8 @@ public class EFCacheKeyProvider : IEFCacheKeyProvider
         _cachePolicyParser = cachePolicyParser;
         _hashProvider = hashProvider ?? throw new ArgumentNullException(nameof(hashProvider));
         _cacheKeyPrefixProvider = cacheKeyPrefixProvider;
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
+
         _settings = cacheSettings?.Value ?? throw new ArgumentNullException(nameof(cacheSettings));
-#endif
     }
 
     /// <summary>
@@ -144,45 +129,8 @@ public class EFCacheKeyProvider : IEFCacheKeyProvider
         return cacheKey.ToString().Trim();
     }
 
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
     private string? GetParameterValue(DbParameter parameter)
         => _settings.JsonSerializerOptions is null
             ? JsonSerializer.Serialize(parameter.Value)
             : JsonSerializer.Serialize(parameter.Value, _settings.JsonSerializerOptions);
-#else
-    private static string? GetParameterValue(DbParameter parameter)
-        => parameter.Value switch
-        {
-            DBNull => "null",
-            null => "null",
-            byte[] buffer => BytesToHex(buffer),
-            Array array => EnumerableToString(array),
-            IEnumerable enumerable => EnumerableToString(enumerable),
-            _ => Convert.ToString(parameter.Value, CultureInfo.InvariantCulture)
-        };
-
-    private static string EnumerableToString(IEnumerable array)
-    {
-        var sb = new StringBuilder();
-
-        foreach (var item in array)
-        {
-            sb.Append(item).Append(value: ' ');
-        }
-
-        return sb.ToString();
-    }
-
-    private static string BytesToHex(byte[] buffer)
-    {
-        var sb = new StringBuilder(buffer.Length * 2);
-
-        foreach (var @byte in buffer)
-        {
-            sb.Append(@byte.ToString(format: "X2", CultureInfo.InvariantCulture));
-        }
-
-        return sb.ToString();
-    }
-#endif
 }

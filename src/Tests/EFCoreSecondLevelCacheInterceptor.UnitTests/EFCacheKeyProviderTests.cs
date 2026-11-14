@@ -48,27 +48,22 @@ public class EFCacheKeyProviderTests
         var loggerMock = new Mock<IEFDebugLogger>();
         var keyProviderLoggerMock = new Mock<ILogger<EFCacheKeyProvider>>();
         var cacheKeyPrefixProviderMock = new Mock<IEFCacheKeyPrefixProvider>();
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
+
         var cacheSettingsMock = new Mock<IOptions<EFCoreSecondLevelCacheSettings>>();
-#endif
 
         // Act && Assert
         Assert.Throws<ArgumentNullException>(() => new EFCacheKeyProvider(cacheDependenciesProcessorMock.Object,
             cachePolicyParserMock.Object, loggerMock.Object, keyProviderLoggerMock.Object,
 
             // ReSharper disable once AssignNullToNotNullAttribute
-            hashProvider: null, cacheKeyPrefixProviderMock.Object
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
-            , cacheSettingsMock.Object
-#endif
-        ));
+            hashProvider: null, cacheKeyPrefixProviderMock.Object, cacheSettingsMock.Object));
     }
 
     [TestMethod]
     public void EFCacheKeyProvider_ThrowsArgumentNullException_WhenCacheSettingsIsNull()
     {
         // Arrange
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
+
         var cacheDependenciesProcessorMock = new Mock<IEFCacheDependenciesProcessor>();
         var cachePolicyParserMock = new Mock<IEFCachePolicyParser>();
         var loggerMock = new Mock<IEFDebugLogger>();
@@ -78,12 +73,11 @@ public class EFCacheKeyProviderTests
 
         // Act && Assert
         Assert.Throws<ArgumentNullException>(() => new EFCacheKeyProvider(cacheDependenciesProcessorMock.Object,
-            cachePolicyParserMock.Object, loggerMock.Object, keyProviderLoggerMock.Object, hashProviderMock.Object,
-            cacheKeyPrefixProviderMock.Object,
+            cachePolicyParserMock.Object, loggerMock.Object, keyProviderLoggerMock.Object,
+            hashProviderMock.Object, cacheKeyPrefixProviderMock.Object,
 
             // ReSharper disable once AssignNullToNotNullAttribute
             cacheSettings: null));
-#endif
     }
 
     [TestMethod]
@@ -96,18 +90,14 @@ public class EFCacheKeyProviderTests
         var keyProviderLoggerMock = new Mock<ILogger<EFCacheKeyProvider>>();
         var hashProviderMock = new Mock<IEFHashProvider>();
         var cacheKeyPrefixProviderMock = new Mock<IEFCacheKeyPrefixProvider>();
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
+
         var cacheSettingsMock = new Mock<IOptions<EFCoreSecondLevelCacheSettings>>();
         cacheSettingsMock.Setup(c => c.Value).Returns(new EFCoreSecondLevelCacheSettings());
-#endif
 
         // Act
         var provider = new EFCacheKeyProvider(cacheDependenciesProcessorMock.Object, cachePolicyParserMock.Object,
-            loggerMock.Object, keyProviderLoggerMock.Object, hashProviderMock.Object, cacheKeyPrefixProviderMock.Object
-#if NET10_0 || NET9_0 || NET5_0 || NET6_0 || NET7_0 || NET8_0
-            , cacheSettingsMock.Object
-#endif
-        );
+            loggerMock.Object, keyProviderLoggerMock.Object, hashProviderMock.Object,
+            cacheKeyPrefixProviderMock.Object, cacheSettingsMock.Object);
 
         // Assert
         Assert.IsNotNull(provider);
