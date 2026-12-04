@@ -22,6 +22,7 @@
         <PackageReference Include="EasyCaching.Core" />
         <PackageReference Include="EasyCaching.Redis" />
         <PackageReference Include="EasyCaching.Serialization.MessagePack" />
-        <PackageReference Include="MessagePack" />		
+        <PackageReference Include="MessagePack" />
+        <PackageReference Include="StackExchange.Redis" VersionOverride="2.13.23" />		
     </ItemGroup>
 </Project>
