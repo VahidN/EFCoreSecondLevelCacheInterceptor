@@ -19,6 +19,7 @@
     <PackageVersion Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis" Version="2.9.0" />
 
     <PackageVersion Include="MessagePack" Version="4.1.1" />
+    <PackageVersion Include="MessagePack.LZ4" Version="4.1.1" />	
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="StackExchange.Redis" Version="3.5.0" />	
 
@@ -30,7 +31,7 @@
     <PackageVersion Include="Moq" Version="4.21.0" />
 
     <PackageVersion Include="IDisposableAnalyzers" Version="4.0.8" />
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.340" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.357" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />    
     <PackageVersion Include="AsyncKeyedLock" Version="8.1.7" />
 	

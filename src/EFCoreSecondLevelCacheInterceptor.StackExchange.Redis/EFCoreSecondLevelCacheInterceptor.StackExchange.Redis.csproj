@@ -31,6 +31,7 @@
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="MessagePack" />
+        <PackageReference Include="MessagePack.LZ4" />
         <PackageReference Include="StackExchange.Redis" />
     </ItemGroup>
 </Project>

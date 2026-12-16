@@ -106,4 +106,16 @@ public class EFMessagePackSerializerTests
         // Assert
         Assert.IsNull(result); // default(Person) is null for reference types
     }
+	
+    [TestMethod]
+    public void SerializeAndDeserializeDBNullShouldReturnDBNullValue()
+    {
+        // Arrange
+        var serializer = new EFMessagePackSerializer(GetCacheSettingsMock(enableCompression: false).Object);
+        // Act
+        var serializedData = serializer.Serialize(DBNull.Value);
+        var result = serializer.Deserialize<DBNull>(serializedData);
+        // Assert
+        Assert.AreSame(DBNull.Value, result);
+    }	
 }

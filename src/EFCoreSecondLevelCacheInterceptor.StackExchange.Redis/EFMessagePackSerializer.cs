@@ -1,6 +1,4 @@
 using MessagePack;
-using MessagePack.Formatters;
-using MessagePack.Resolvers;
 using Microsoft.Extensions.Options;
 
 namespace EFCoreSecondLevelCacheInterceptor;
@@ -10,18 +8,14 @@ namespace EFCoreSecondLevelCacheInterceptor;
 /// </summary>
 public class EFMessagePackSerializer : IEFDataSerializer
 {
-    private static readonly IFormatterResolver CustomResolvers = CompositeResolver.Create(
-        [
-            EFMessagePackDBNullFormatter.Instance, NativeDateTimeArrayFormatter.Instance,
-            NativeDateTimeFormatter.Instance,
-            NativeDecimalFormatter.Instance, NativeGuidFormatter.Instance, TypelessFormatter.Instance
-        ],
-        [
-            NativeDateTimeResolver.Instance, NativeDecimalResolver.Instance, NativeGuidResolver.Instance,
-            ContractlessStandardResolver.Instance, StandardResolverAllowPrivate.Instance,
-            TypelessContractlessStandardResolver.Instance, DynamicGenericResolver.Instance
-        ]);
-
+    private static readonly MessagePackFormatterFactory CustomFormatters = MessagePackFormatterFactory.Combine(
+        new EFMessagePackDBNullFormatterFactory(),
+        MessagePackFormatterFactory.DotNetOptimized
+            .WithContractless(allowPrivate: true)
+#pragma warning disable CS0618 // Preserve the v3 typeless behavior for trusted cache data.
+            .WithTypeless(TypelessTypeLoader.LoadAnyType()));
+#pragma warning restore CS0618
+	
     private readonly bool _enableCompression;
 
     /// <summary>
@@ -57,7 +51,6 @@ public class EFMessagePackSerializer : IEFDataSerializer
 
     private MessagePackSerializerOptions GetSerializerOptions()
         => _enableCompression
-            ? MessagePackSerializerOptions.Standard.WithCompression(MessagePackCompression.Lz4BlockArray)
-                .WithResolver(CustomResolvers)
-            : MessagePackSerializerOptions.Standard.WithResolver(CustomResolvers);
+            ? new MessagePackSerializerOptions(CustomFormatters).WithLz4BlockArray()
+            : new MessagePackSerializerOptions(CustomFormatters);
 }

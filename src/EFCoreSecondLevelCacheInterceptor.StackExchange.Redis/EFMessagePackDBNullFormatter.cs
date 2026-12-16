@@ -1,31 +1,27 @@
 ﻿using MessagePack;
-using MessagePack.Formatters;
 
 namespace EFCoreSecondLevelCacheInterceptor;
 
 /// <summary>
 ///     The contract for serialization of some specific type.
 /// </summary>
-public class EFMessagePackDBNullFormatter : IMessagePackFormatter<DBNull?>
+public sealed partial class EFMessagePackDBNullFormatter<TWriteBuffer, TReadBuffer>
+    : IMessagePackFormatter<TWriteBuffer, TReadBuffer, DBNull?>
 {
-    /// <summary>
-    ///     DBNullFormatter instance
-    /// </summary>
-    public static readonly EFMessagePackDBNullFormatter Instance = new();
-
-    private EFMessagePackDBNullFormatter()
+    /// <inheritdoc />
+    public void Initialize(MessagePackFormatterResolver resolver)
     {
     }
-
+	
     /// <inheritdoc />
-    public void Serialize(ref MessagePackWriter writer, DBNull? value, MessagePackSerializerOptions options)
-        => writer.WriteNil();
-
+    public void Serialize(ref TWriteBuffer buffer, ref SerializeState state, DBNull? value)
+        => buffer.WriteNil();
+		
     /// <inheritdoc />
-    public DBNull Deserialize(ref MessagePackReader reader, MessagePackSerializerOptions options)
+    public void Deserialize(ref TReadBuffer buffer, ref DeserializeState state, ref DBNull? value)
     {
-        reader.ReadNil();
-
-        return DBNull.Value;
+        value = buffer.TryReadNil()
+            ? DBNull.Value
+            : throw new MessagePackSerializationException("Expected nil for DBNull.");    
     }
 }
