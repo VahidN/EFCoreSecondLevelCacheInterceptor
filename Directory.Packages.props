@@ -21,7 +21,7 @@
     <PackageVersion Include="MessagePack" Version="4.1.1" />
     <PackageVersion Include="MessagePack.LZ4" Version="4.1.1" />	
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageVersion Include="StackExchange.Redis" Version="3.5.15" />	
+    <PackageVersion Include="StackExchange.Redis" Version="3.6.0" />	
 
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
