@@ -18,8 +18,8 @@
     <PackageVersion Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson" Version="2.9.0" />
     <PackageVersion Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis" Version="2.9.0" />
 
-    <PackageVersion Include="MessagePack" Version="4.1.1" />
-    <PackageVersion Include="MessagePack.LZ4" Version="4.1.1" />	
+    <PackageVersion Include="MessagePack" Version="4.1.2" />
+    <PackageVersion Include="MessagePack.LZ4" Version="4.1.2" />	
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="StackExchange.Redis" Version="3.6.0" />	
 
