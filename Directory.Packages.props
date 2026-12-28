@@ -33,7 +33,7 @@
     <PackageVersion Include="IDisposableAnalyzers" Version="4.0.8" />
     <PackageVersion Include="Meziantou.Analyzer" Version="3.0.357" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />    
-    <PackageVersion Include="AsyncKeyedLock" Version="8.1.7" />
+    <PackageVersion Include="AsyncKeyedLock" Version="9.0.0" />
 	
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />  	
     <PackageVersion Include="System.IO.Hashing" Version="11.0.1" />	
